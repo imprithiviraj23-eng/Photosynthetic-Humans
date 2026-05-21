@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Photosynthetic Humans</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Speculative sci-fi exploration of a future where humans generate energy through sunlight, blending biology, society, and philosophy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #25d07a;
+      --secondary: #35564d;
+      --bg-dark: #111a1a;
+      --bg-glow: #1e412e;
+      --accent: #53ffaa;
+      --text: #e1ffe1;
+      --surface: #212e25;
+      --fade: rgba(37, 208, 122, 0.15);
+      --muted: #8edba8;
+      --maxw: 900px;
+      --box-shadow: 0 2px 24px 0 rgba(37, 208, 122, 0.13);
+      --glow: 0 0 24px 4px var(--primary);
+      --hero-min-h: 100vh;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-dark);
+      color: var(--text);
+    }
+    body {
+      margin: 0;
+      font-family: 'Inter', Arial, sans-serif;
+      background: linear-gradient(150deg, var(--bg-dark) 70%, #183120 100%);
+      min-height: 100vh;
+    }
+
+    header.hero {
+      position: relative;
+      min-height: var(--hero-min-h);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at 50% 30%, var(--primary) 0%, var(--bg-glow) 70%, transparent 100%);
+      overflow: hidden;
+    }
+    .sunlight-glow {
+      position: absolute;
+      z-index: 0;
+      width: 100vw; height: 100vw;
+      left: 50%; top: 10%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      filter: blur(60px) brightness(1.2);
+      opacity: 0.18;
+      background: radial-gradient(circle, #69ecb0 0%, transparent 70%);
+      animation: moveSun 18s ease-in-out infinite alternate;
+    }
+    @keyframes moveSun {
+      0%   {left:60%; top:8%;}
+      100% {left:40%; top:22%;}
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      padding: 0 1.5rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-family: 'Orbitron', 'Inter', Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      font-size: 2.5rem;
+      margin-bottom: 0.7rem;
+      text-shadow: 0 0 24px var(--primary), 0 2px 2px var(--bg-dark);
+      animation: fadein 1.5s cubic-bezier(.49,.47,.21,1.01);
+    }
+    @media (min-width: 720px) {
+      h1 { font-size: 3.7rem;}
+    }
+    .hook {
+      font-size: 1.15rem;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+      margin-bottom: 2.6rem;
+      margin-top: 1.2rem;
+      font-style: italic;
+      animation: glowfade 2.6s cubic-bezier(.49,.47,.21,1.01) 1 both;
+    }
+    @keyframes glowfade {
+      from { opacity: 0; filter: brightness(1.6);}
+      to   { opacity: 1; filter: brightness(1.1);}
+    }
+    @keyframes fadein {from {opacity: 0;} to {opacity:1;}}
+    nav {
+      position: absolute;
+      bottom: 3rem;
+      left: 0; right: 0;
+      z-index: 2;
+      text-align: center;
+      opacity: 0.90;
+      animation: fadein 2.3s 0.5s;
+    }
+    nav a {
+      color: var(--primary);
+      margin: 0 1.3rem;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-bottom 0.2s;
+      padding-bottom: 1px;
+    }
+    nav a:hover,
+    nav a.active {
+      color: var(--accent);
+      border-bottom: 2px solid var(--primary);
+    }
+
+    main {
+      background: var(--bg-dark);
+      box-shadow: var(--box-shadow);
+      border-radius: 18px;
+      margin: -5vh auto 0;
+      padding: 2.5rem 1.2rem 3.5rem 1.2rem;
+      box-sizing: border-box;
+      max-width: var(--maxw);
+      position: relative;
+      z-index: 1;
+      min-height: 60vh;
+    }
+    section {
+      margin-bottom: 3.5rem;
+      background: var(--surface);
+      border-radius: 14px;
+      box-shadow: 0 1px 12px 0 var(--fade);
+      padding: 2.1rem 1.3rem 2.2rem 1.3rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s;
+    }
+    section:last-child {margin-bottom: 0;}
+    section::before {
+      content: "";
+      position: absolute;
+      left: 3%; right: 3%;
+      top: 0; height: 100%;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 70% 5%, var(--primary) 1%, transparent 35%);
+      opacity: 0.08;
+    }
+
+    h2 {
+      color: var(--primary);
+      font-family: 'Orbitron', 'Inter', Arial, sans-serif;
+      letter-spacing: 0.02em;
+      font-size: 1.55rem;
+      margin: 0 0 1.1rem 0;
+      text-shadow: 0 0 8px var(--primary), 0 1px 1px #012;
+      display: flex; align-items: center; gap: 0.7em;
+    }
+    h2 .icon {
+      font-size: 1.34em;
+    }
+    ul, ol {
+      margin: 1rem 0 0.6rem 2.1em;
+    }
+    p {
+      line-height: 1.7;
+      color: var(--text);
+      font-size: 1.04rem;
+      margin-bottom: 0.8em;
+      letter-spacing: 0.005em;
+    }
+    .biobox {
+      background: #194e2d;
+      padding: 0.8em 1em;
+      border-radius: 9px;
+      box-shadow: 0 1px 9px 0 var(--fade);
+      margin: 1.3em 0;
+      color: var(--accent);
+      font-size: 1.07em;
+      font-style: italic;
+    }
+    .ecosvg {
+      float: right;
+      max-width: 180px;
+      margin-left: 2em; margin-bottom: 1em;
+      shape-outside: ellipse(80px 55px at 80px 50px);
+      display: block;
+    }
+    @media (max-width: 750px) {
+      .ecosvg { float:none; margin: 0 auto 1.3em auto; display: block; max-width: 90vw;}
+      main{margin:-6vh 2vw 0 2vw; padding:2.2rem 0.3rem 1.5rem 0.3rem;}
+    }
+    @media (max-width: 500px) {
+      header.hero{min-height:75vh;}
+      main{margin:-8vh 0 0 0; max-width:98vw;}
+      section{padding:1.15rem 0.6rem;}
+      nav{font-size:0.95em;}
+      h1 {font-size: 2rem;}
+    }
+
+    /* Animations */
+    [data-fade-in] {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s cubic-bezier(.18,.79,.32,.97), transform 0.9s cubic-bezier(.18,.79,.32,.97);
+    }
+    [data-fade-in].visible {
+      opacity: 1;
+      transform: none;
+    }
+    .glow {
+      text-shadow: 0 0 12px var(--primary), 0 1px 1px #012;
+      color: var(--accent)!important;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 11px; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--fade) 22%, var(--primary) 99%);
+      border-radius: 15px;
+    }
+    ::-webkit-scrollbar-track {background: var(--bg-dark);}
+  </style>
+</head>
+<body>
+  <header class="hero" id="top">
+    <div class="sunlight-glow"></div>
+    <div class="hero-content">
+      <h1>
+        <span class="glow">Photosynthetic Humans</span>
+      </h1>
+      <div class="hook">What if <b>sunlight</b> became our primary source of survival?</div>
+    </div>
+    <nav>
+      <a href="#evolution">Evolution</a>
+      <a href="#energy">Energy</a>
+      <a href="#economy">Economy</a>
+      <a href="#symbiosis">Mutualism</a>
+      <a href="#society">Society</a>
+      <a href="#future">Vision</a>
+    </nav>
+  </header>
+  <main>
+    <section id="evolution" data-fade-in>
+      <h2><span class="icon">🧬</span> Biological Evolution</h2>
+      <div class="biobox">
+        Human bodies evolve to maximize sunlight capture and resource absorption.
+      </div>
+      <ul>
+        <li><b>Taller Forms & Surface Area:</b> Increased average height & skin optimized for light absorption.</li>
+        <li><b>Root-like Adaptation:</b> Temporary, retractable root-like structures at the feet for water and mineral uptake when needed.</li>
+        <li><b>Energy Metabolism Optimization:</b> Internal biochemistry prioritizes efficient conversion of sunlight, CO₂, water, and minerals into storable energy.</li>
+      </ul>
+    </section>
+
+    <section id="energy" data-fade-in>
+      <h2><span class="icon">⚙️</span> Energy Mechanism</h2>
+      <p>
+        The human body becomes a <b>semi-autotrophic system</b> capable of using:
+      </p>
+      <ul>
+        <li><b>Sunlight:</b> Skin contains chlorophyll-like nanostructures that capture solar energy.</li>
+        <li><b>CO₂ Intake:</b> Lungs supplement gaseous needs, feeding the energy production cycle.</li>
+        <li><b>Water & Minerals:</b> Root-like integrations absorb resources from the environment as required.</li>
+      </ul>
+      <p>
+        <b>Result:</b> Sunlight, water, minerals, & CO₂ are transformed into carbohydrates and bioenergy, fueling all bodily functions.
+      </p>
+    </section>
+
+    <section id="economy" data-fade-in>
+      <h2><span class="icon">💰</span> Economic Revolution</h2>
+      <ul>
+        <li><b>Water & Minerals as Wealth:</b> These resources become primary economic assets; control over sunlight equates to prosperity.</li>
+        <li><b>Currency of Light:</b> Traditional monetary systems fade as access to solar resources becomes a new unit of wealth.</li>
+        <li><b>Resource Trade:</b> Societies align around water, minerals, and land rights, triggering new forms of trade and diplomacy.</li>
+      </ul>
+    </section>
+
+    <section id="symbiosis" data-fade-in>
+      <h2><span class="icon">🌿</span> Ecosystem Mutualism</h2>
+      <svg class="ecosvg" width="160" height="110" viewBox="0 0 160 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="90" cy="60" rx="65" ry="46" fill="#25d07a" opacity="0.15"/>
+        <path d="M110 80 Q120 68 117 54 Q120 62 130 62 Q120 61 131 53" stroke="#62efa4" stroke-width="3" fill="none"/>
+        <circle cx="108" cy="77" r="6" fill="#56ee93" stroke="#1faf68" stroke-width="2"/>
+        <ellipse cx="48" cy="49" rx="18" ry="32" fill="#29c87e" opacity="0.14"/>
+        <ellipse cx="30" cy="70" rx="9" ry="18" fill="#25d07a" opacity="0.2"/>
+        <rect x="60" y="85" width="30" height="6" rx="3" fill="#ffd859" opacity="0.13"/>
+      </svg>
+      <ul>
+        <li><b>Plant-Human Bonds:</b> Humans and plants develop symbiotic relationships, sharing energy and stress signals.</li>
+        <li><b>Saprophytic Network:</b> Cooperation with fungi and decomposers speeds up soil regeneration cycles.</li>
+        <li><b>Eco-Connectivity:</b> Nature and humans form a regenerative, interconnected “energy web.”</li>
+      </ul>
+    </section>
+
+    <section id="society" data-fade-in>
+      <h2><span class="icon">🏙️</span> Society & Civilization Shift</h2>
+      <ul>
+        <li><b>Urban Redesign:</b> Cities engineered for sunlight distribution; communal resource gardens and green rooftops become standard.</li>
+        <li><b>Inequality:</b> Solar-rich and shaded zones create new societal classes.</li>
+        <li><b>Resource Conflicts:</b> Historic struggles focus on sources of water, nutrients, and light rather than fossil fuels or metals.</li>
+      </ul>
+    </section>
+
+    <section id="future" data-fade-in>
+      <h2><span class="icon">🚀</span> Future Civilization Vision</h2>
+      <ul>
+        <li><b>Longevity:</b> Near-immortal lifespans as disease and malnutrition vanish.</li>
+        <li><b>Peaceful Planet:</b> Energy abundance lessens conflict—nuclear weapons become obsolete.</li>
+        <li><b>Cosmic Expansion:</b> Humans explore and colonize other worlds, carrying their self-sustaining energy adaptations into the cosmos.</li>
+        <li><b>Cooperative Species:</b> Human society aligns with planetary wellbeing, creating a unified, eco-centric civilization.</li>
+      </ul>
+    </section>
+  </main>
+  <footer style="margin:4em 0 2em 0;text-align:center;color:#5bdd98;font-size:0.98em;opacity:0.8;">
+    <div>© 2026 <span style="color:var(--accent);font-weight:bold;">Photosynthetic Humans</span> | Sci-fi Speculation &amp; Design by imprithiviraj23-eng</div>
+  </footer>
+  <script>
+    // Navigation highlight on scroll
+    const sections = Array.from(document.querySelectorAll('section'));
+    const navLinks = document.querySelectorAll('nav a');
+    window.addEventListener('scroll', () => {
+      let cur = sections[0];
+      const threshold = 75;
+      for (const s of sections) {
+        const rect = s.getBoundingClientRect();
+        if (rect.top < threshold) cur = s;
+      }
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id)
+      });
+    });
+
+    // Fade-in on scroll
+    function revealOnScroll() {
+      const highlights = document.querySelectorAll('[data-fade-in]');
+      for (const el of highlights) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 70) el.classList.add('visible');
+      }
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('DOMContentLoaded', revealOnScroll);
+  </script>
+</body>
+</html>
